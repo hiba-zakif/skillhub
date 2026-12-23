@@ -1,0 +1,151 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, Arial, sans-serif;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 10px;
+    color: #64748b;
+    font-size: 14px;
+    text-align: left;
+    transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #eef2ff;
+    color: #4f46e5;
+    font-weight: 600;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    transition: .2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.05);
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.input-field:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,.1);
+}
+
+.form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: #475569;
+}
+
+.course-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: .2s;
+}
+
+.course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.07);
+}
+
+.course-image {
+    height: 175px;
+    width: 100%;
+    object-fit: cover;
+    background: #e2e8f0;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15,23,42,.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    margin: auto;
+}
+
+.badge {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-available {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.badge-full {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.badge-cancelled {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.sidebar {
+    transition: transform .3s ease;
+}
+
+@media(max-width:767px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .modal-content {
+        padding: 18px;
+    }
+}
