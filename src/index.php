@@ -1,5 +1,7 @@
 <?php
 require_once './config/formations.php';
+require_once './config/select_formateur.php';
+require_once './config/select_categories.php';
 
 //     foreach ($stmt as $ligne) {
 //         echo "<pre>";
@@ -375,8 +377,7 @@ require_once './config/formations.php';
 </div>
 
 <!-- FORM MODAL -->
-<div id="formModal"
-  class="modal hidden">
+<dialog id="formModal" class="modal hidden ">
 
     <div class="modal-content max-w-3xl">
 
@@ -395,7 +396,7 @@ require_once './config/formations.php';
             </button>
         </div>
 
-        <form id="formationForm">
+        <form id="formationForm" action="./config/ajout_formation.php" method="POST" onsubmit="return validateForm()">
 
             <input type="hidden" id="formationId">
 
@@ -403,38 +404,44 @@ require_once './config/formations.php';
 
                 <div class="md:col-span-2">
                     <label class="form-label">Intitulé *</label>
-                    <input id="title" class="input-field"
+                    <input id="title" name="title" class="input-field"
                       placeholder="Ex: Développement Web Full Stack" required>
                 </div>
 
                 <div class="md:col-span-2">
                     <label class="form-label">Description *</label>
-                    <textarea id="description" rows="3"
+                    <textarea id="description" name="description" rows="3"
                       class="input-field"
                       placeholder="Description de la formation..." required></textarea>
                 </div>
 
                 <div>
                     <label class="form-label">Catégorie *</label>
-                    <select id="category" class="input-field" required>
+                    <select id="category" name="category" class="input-field" required>
                         <option value="">Choisir une catégorie</option>
-                        <option>Développement Web</option>
-                        <option>Design</option>
-                        <option>Marketing Digital</option>
-                        <option>Data</option>
-                        <option>Management</option>
+                        <?php
+                            foreach($categories as $categorie){
+                                echo "  <option value='".$categorie["id"]."'> ".$categorie["nom"]."</option> ";
+                            }
+                        ?>
                     </select>
                 </div>
 
                 <div>
                     <label class="form-label">Formateur *</label>
-                    <input id="trainer" class="input-field"
-                      placeholder="Nom du formateur" required>
+                      <select name="trainer" id="trainer" class="input-field" required>
+                        <option value="">Nom du formateur</option>
+                        <?php
+                            foreach($formateurs as $formateur){
+                                echo "  <option value='".$formateur["id"]."'> ".$formateur["nom"]."</option> ";
+                            }
+                        ?>
+                      </select>
                 </div>
 
                 <div>
                     <label class="form-label">Niveau *</label>
-                    <select id="level" class="input-field" required>
+                    <select id="level" name="level" class="input-field" required>
                         <option value="">Choisir un niveau</option>
                         <option>Débutant</option>
                         <option>Intermédiaire</option>
@@ -444,31 +451,31 @@ require_once './config/formations.php';
 
                 <div>
                     <label class="form-label">Durée (heures) *</label>
-                    <input id="duration" type="number" min="1"
+                    <input id="duration" name="duration" type="number" min="1"
                       class="input-field" placeholder="40" required>
                 </div>
 
                 <div>
                     <label class="form-label">Prix (DH) *</label>
-                    <input id="price" type="number" min="0" step="0.01"
+                    <input id="price" name="price" type="number" min="0" step="0.01"
                       class="input-field" placeholder="2500" required>
                 </div>
 
                 <div>
                     <label class="form-label">Nombre de places *</label>
-                    <input id="places" type="number" min="1"
+                    <input id="places" name="places" type="number" min="1"
                       class="input-field" placeholder="20" required>
                 </div>
 
                 <div>
                     <label class="form-label">Date de début *</label>
-                    <input id="startDate" type="date"
+                    <input id="startDate" name="startDate" type="date"
                       class="input-field" required>
                 </div>
 
                 <div>
                     <label class="form-label">Statut *</label>
-                    <select id="status" class="input-field" required>
+                    <select id="status" name="status" class="input-field" required>
                         <option>Disponible</option>
                         <option>Complet</option>
                         <option>Annulé</option>
@@ -477,7 +484,7 @@ require_once './config/formations.php';
 
                 <div class="md:col-span-2">
                     <label class="form-label">URL de l'image *</label>
-                    <input id="image" type="url"
+                    <input id="image" name="image" type="url"
                       class="input-field"
                       placeholder="https://example.com/image.jpg" required>
                 </div>
@@ -502,7 +509,7 @@ require_once './config/formations.php';
 
         </form>
     </div>
-</div>
+</dialog>
 
 <!-- DETAILS MODAL -->
 <div id="detailsModal" class="modal hidden">
