@@ -343,7 +343,7 @@ require_once './config/select_categories.php';
                                                     <i class='fa-solid fa-eye'></i>
                                                 </button>
 
-                                                <button title='Modifier' class='w-8 h-8 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100 text-xs'>
+                                                <button title='Modifier' onclick='openForm(".$ligne["id"].")' class='w-8 h-8 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100 text-xs'>
                                                         <i class='fa-solid fa-pen'></i>
                                                     </button>
 
@@ -398,7 +398,7 @@ require_once './config/select_categories.php';
 
         <form id="formationForm" action="./config/ajout_formation.php" method="POST" onsubmit="return validateForm()">
 
-            <input type="hidden" id="formationId">
+            <input type="hidden" id="formation_editId">
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 

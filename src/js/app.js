@@ -21,6 +21,7 @@ const formation_places = document.getElementById("places");
 const formation_startDate = document.getElementById("startDate");
 const formation_status = document.getElementById("status");
 const formation_image = document.getElementById("image");
+const formation_editId = document.getElementById("formation_editId");
 
 
 function validateForm(){
@@ -65,6 +66,7 @@ function validateForm(){
     if(formation_status.value.trim() == ""){
         return false;
     }
+
     return true;
 }
 
@@ -172,7 +174,15 @@ function closeForm(){
     formModal.classList.add("hidden");
 }
 
-function openForm() {
+function openForm(id) {
     formModal.classList.remove("hidden");
+   if (id !== undefined) {
+    formation_editId.setAttribute("value" , id)
+    alert(formation_editId.value);
+    
+  } else {
+    alert("Aucun paramètre passé");
+  }
+
 }
 
